@@ -1,0 +1,13 @@
+@font-face {
+    font-family: vazir;
+    font-weight: normal;
+    font-style: normal;
+    src: url('../font/Vazir-FD-WOL.woff2');
+}
+
+@font-face {
+    font-family: vazir;
+    font-weight: bold;
+    font-style: bold;
+    src: url('../font/Vazir-Bold-FD-WOL.woff2');
+}

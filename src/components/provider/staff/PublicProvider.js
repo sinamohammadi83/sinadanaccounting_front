@@ -1,0 +1,86 @@
+import { createContext, useCallback, useEffect, useMemo, useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import StaffLayout from "../../../pages/staff/Layout";
+import Autentication from "../../../services/Autentication";
+
+export const PublicContext = createContext();
+const PublicProvider = ({children,setIsLogin}) => {
+        const navigate = useNavigate()
+        const [alert,setAlert] = useState({
+                msg : ""
+        })
+        const [deleteModal,setDeleteModal] = useState({})
+
+        useEffect(() => {
+               
+        },[])
+
+        const showAlert = useCallback(() => {
+                
+                if (alert.msg.length > 0)
+                        return (
+                                <div
+                                className={`fixed shadow-md right-10 top-10 w-72 h-14 rounded text-white flex items-center px-4 text-sm font-bold ${alert.type == "success" ? "bg-green-500 " : "bg-red-500 "}`}
+                                >
+                                {alert.msg}
+                                </div>
+                        );
+        },[alert]);
+
+        const handleLogout = () => {
+                localStorage.removeItem("token")
+                setIsLogin(false)
+                navigate("/")
+        }
+
+        const resetDeleteModal = () => setDeleteModal({
+                        show : false,
+                        func : "",
+                        data : "",
+        })
+        
+
+        const showConfirmDelete = () => {
+                if(deleteModal.show)
+                {
+                        
+                        return (
+                                <div className="fixed top-0 left-0 w-full h-screen bg-black/50 flex justify-center items-center">
+                                        <div className="bg-white w-96 rounded-xl h-56 overflow-hidden">
+                                                <div className="bg-zinc-100 p-3 text-sm text-slate-600 px-4 flex justify-between">
+                                                        <div>هشدار</div>
+                                                        <button onClick={() => resetDeleteModal()}>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" className="size-5 text-zinc-500" fill="currentColor">
+                                                                        <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
+                                                                </svg>
+                                                        </button>
+                                                </div>
+                                                <div className="pt-4 px-6 font-bold text-sm mb-20">
+                                                        آیا از حذف این مورد اطمینان دارید؟
+                                                </div>
+                                                <div className="px-4 flex gap-x-2">
+                                                        <button onClick={() => resetDeleteModal()} className="bg-zinc-200 border border-gray-300 w-1/2 text-sm rounded-xl py-2 text-black">انصراف</button>
+                                                        <button onClick={() => handleRemove()} className="bg-rose-500 w-1/2 text-sm rounded-xl py-2 text-white">بله</button>
+                                                </div>
+                                        </div>
+                                </div>
+        
+                        )
+                }
+        }
+
+        const handleRemove = () => {
+                deleteModal.func(deleteModal.data)
+                resetDeleteModal()
+        }
+
+        return (
+                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout}}>
+                        {showAlert()}
+                        {showConfirmDelete()}
+                        {children}
+                </PublicContext.Provider>
+        )
+}
+
+export default PublicProvider

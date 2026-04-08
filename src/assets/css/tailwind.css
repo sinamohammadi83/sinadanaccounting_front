@@ -1,0 +1,103 @@
+@import url('./fonts.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.form-box{
+    @apply w-9/12 mt-5 p-4 rounded-md shadow lg:max-w-screen-lg bg-white
+}
+
+body{
+    overflow: hidden;
+}
+@media print {
+    .print-area {
+      height: 100px; /* Fixed height for PDF */
+      background-color: rebeccapurple;
+    }
+  }
+
+  @media print {
+
+    @page {
+      size: A5 portrait;
+      margin: 5mm 5mm 5mm 0mm;
+    }
+  
+    body {
+      -webkit-print-color-adjust: exact;
+    }
+  
+    .print-a5.table {
+      width: 135mm;
+      height: 210mm;
+      padding: 0mm;
+      box-sizing: border-box;
+      page-break-after: auto !important;
+      page-break-inside: avoid;
+    }
+
+    .tr{
+        page-break-after: auto !important;
+      page-break-inside: avoid;
+    }
+  }
+
+:root{
+    --secondary-color-table:#e2e2e2;
+    --primary-color-table:#ececec;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 5px;
+}
+ 
+/* Track */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 5px;
+}
+ 
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+@media print {
+    tr,table.final,.table {
+        page-break-inside: avoid;
+    }
+    
+    thead,.t.thead{
+        display: table-header-group;
+    }
+    tbody,.tbody { display: table-row-group; }
+    tr,.tr, td, th { page-break-inside: avoid; }
+    .note {
+        position: fixed;
+        bottom: 10px;
+        width: 94.5%;
+        
+        right: 0px;
+        height: 130px;
+        background-color: #fff;
+        box-sizing: border-box;
+      }
+
+    @page 
+{
+
+    
+    mso-title-page:yes;
+    mso-page-orientation: portrait;
+    mso-header: header;
+    mso-footer: footer;
+}
+  }
