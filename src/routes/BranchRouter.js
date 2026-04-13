@@ -4,7 +4,12 @@ import Home from "../pages/staff/Home";
 import CreatePerson from "../pages/staff/person/Create";
 import IndexPerson from "../pages/staff/person/Index";
 import EditPerson from "../pages/staff/person/Edit";
-import IndexStorage from "../pages/staff/storage/Index";
+import IndexProduct from "../pages/staff/storage/Index";
+import CreateProduct from "../pages/staff/storage/Create";
+import EditProduct from "../pages/staff/storage/Edit";
+import CreateFactor from "../pages/staff/factor/Create";
+import IndexFactor from "../pages/staff/factor/Index";
+import EditFactor from "../pages/staff/factor/Edit";
 
 const StaffRouter = ({ setIsLogin }) => {
   return (
@@ -14,7 +19,12 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/persons/create" element={<CreatePerson />} />
         <Route path="/persons" element={<IndexPerson />} />
         <Route path="/persons/:personId" element={<EditPerson />} />
-        <Route path="/storages" element={<IndexStorage />} />
+        <Route path="/products" element={<IndexProduct />} />
+        <Route path="/product/create" element={<CreateProduct />} />
+        <Route path="/product/:productId" element={<EditProduct />} />
+        <Route path="/factor/create" element={<CreateFactor />} />
+        <Route path="/factors" element={<IndexFactor />} />
+        <Route path="/factor/:factorId" element={<EditFactor />} />
 
       </Routes>
     </PublicProvider>

@@ -4,284 +4,227 @@ import Autentication from "../../../services/Autentication";
 import { useNavigate } from "react-router-dom";
 import { PublicContext } from "../../../components/provider/staff/PublicProvider";
 import StaffLayout from "../Layout";
+import ProductService from "../../../services/Product";
+import Validate, { hasError } from "../../../components/Validate";
 
 const CreateProduct = () => {
-  const { setAlert, setIsLogin } = useContext(PublicContext);
+  const { setAlert, setIsLogin, handleLogout } = useContext(PublicContext);
 
   const [name, setName] = useState("");
-  const [family, setFamily] = useState("");
-  const [type, setType] = useState(1);
-  const [community, setCommunity] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [tel, setTel] = useState("");
-  const [postalCode, setPostalCode] = useState("");
-  const [email, setEmail] = useState("");
-  const [website, setWebsite] = useState("");
-  const [address, setAddress] = useState("");
-  const [provinces, setProvinces] = useState([]);
-  const [cities, setCities] = useState([]);
-  const [provinceId, setProvinceId] = useState([]);
-  const [cityId, setCityId] = useState([]);
-  const [errors, setErrors] = useState({});
+  const [buyPrice, setBuyPrice] = useState("");
+  const [sellPrice, setSellPrice] = useState("");
+  const [pic, setPic] = useState("");
+  const [count, setCount] = useState(1);
+  const [storageId, setStorageId] = useState("");
+  const [categoryId, setCategoryId] = useState("");
+  const [storages,setStorages] = useState([]);
+  const [categories,setCategories] = useState([]);
+  const [errors,setErrors] = useState({})
   const navigate = useNavigate()
 
   useEffect(() => {
-    const Person = new PersonService();
+    const Product = new ProductService();
 
-    Person.getProvinces()
+    Product.getStorages()
       .then((d) => {
-        setProvinces(d.data.provinces);
+        setStorages(d.data.storages);
+        setStorageId(d.data.storages[0].id)
       })
-      .catch((e) => {});
+      .catch((e) => {
+        if(e.response?.status === 401)
+          handleLogout()
+      });
+
+    Product.getCategories()
+      .then((d) => {
+        setCategories(d.data.categories);
+        setCategoryId(d.data.categories[0].id)
+      })
+      .catch((e) => {
+        if(e.response?.status === 401)
+          handleLogout()
+      });
   }, []);
 
   const submitForm = async () => {
     setErrors({});
-    const personData = {
-      first_name: name,
-      last_name: family,
-      community,
-      type,
-      mobile,
-      tel,
-      postal_code: postalCode,
-      email,
-      website,
-      address,
-      province_id: provinceId,
-      city_id: cityId,
-    };
+    
+    setErrors(prev => ({...prev,name : Validate(name,["required","min:3"],'نام')}));
+    setErrors(prev => ({...prev,buy_price : Validate(buyPrice,["required","integer","min:1000"],'قیمت خرید')}));
+    setErrors(prev => ({...prev,sell_price : Validate(sellPrice,["required","integer","min:1000"],'قیمت فروش')}));
+    setErrors(prev => ({...prev,pic : Validate(pic,["required"],'عکس')}));
+    setErrors(prev => ({...prev,count : Validate(count,["required","integer","min:1"],'تعداد')}));
+    setErrors(prev => ({...prev,storage_id : Validate(storageId,["required"],'انبار')}));
+    setErrors(prev => ({...prev,category_id : Validate(categoryId,["required"],'دسته بندی')}));
+      
+    
+    if(errors.name == "" && errors.buy_price == "" && errors.sell_price == "" && errors.pic == "" && errors.count == "" && errors.storage_id == "" && errors.category_id == ""){
+      const productData = {
+        name,
+        buy_price: buyPrice,
+        sell_price: sellPrice,
+        pic,
+        count,
+        storage_id : storageId,
+        category_id : categoryId,
+      };
 
-    const Person = new PersonService();
+      const Product = new ProductService();
 
-    Person.create(personData)
-      .then((d) => {
-        setAlert({
-          type: "success",
-          msg: d.data.msg,
-        });
-        setTimeout(() => {
-          setAlert({
-            type: "",
-            msg: "",
-          });
-        }, 4000);
-        navigate("/persons")
-      })
-      .catch((e) => {
-        if (e.response?.status === 422) {
-          setAlert({
-            type: "error",
-            msg: "خطایی در فرم وجود دارد",
-          });
-
-          setTimeout(() => {
-            setAlert({
-              type: "",
-              msg: "",
-            });
-          }, 6000);
-          setErrors(e.response.data.errors);
-        }
-      });
-  };
-
-  const loadCities = (provinceId) => {
-    if (provinceId > 0) {
-      const Person = new PersonService();
-
-      Person.getCities(provinceId)
+      Product.create(productData)
         .then((d) => {
-          setCities(d.data.cities);
+          setAlert({
+            type: "success",
+            msg: d.data.msg,
+          });
+
+          navigate("/products")
         })
-        .catch((e) => {});
-    }
+        .catch((e) => {
+          if(e.response?.status === 401)
+            handleLogout()
+          if (e.response?.status === 422) {
+            setAlert({
+              type: "error",
+              msg: "خطایی در فرم وجود دارد",
+            });
+
+            setErrors(e.response.data.errors);
+          }else{
+            setAlert({
+              type: "error",
+              msg: e.message?? e.response.message,
+            });
+
+          }
+        });
+      }
   };
 
 
   return (
     <StaffLayout>
       <div className=" p-10">
-        <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ایجاد شخص</div>
-        <div className="grid grid-cols-3 gap-x-2 gap-y-6 w-full mb-10">
-          <div>
-            <div className="mb-2 text-sm text-slate-600 font-bold">نام</div>
-            <input
-              onChange={(e) => setName(e.target.value)}
-              type="text"
-              className={`${errors.first_name ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.first_name}
+        <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">افزودن کالا</div>
+        <div className="min-h-[26rem]">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-6 w-full mb-10">
+            <div>
+              <div className="mb-2 text-sm text-slate-600 font-bold">نام</div>
+              <input
+                onChange={(e) => setName(e.target.value)}
+                type="text"
+                className={`${errors.first_name ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              />
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.name}
+              </div>
             </div>
-          </div>
-          <div>
-            <div className="mb-2 text-sm text-slate-600 font-bold">
-              نام خانوادگی
+            
+            <div className="">
+              <div className="mb-2 text-sm text-slate-600 font-bold">قیمت خرید</div>
+              <input
+                onChange={(e) => {
+                  setBuyPrice(e.target.value.split(",").join(""))
+                  e.target.value = Number(e.target.value.split(",").join("")).toLocaleString()
+                }}
+                type="text"
+                className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              />
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.buy_price}
+              </div>
             </div>
-            <input
-              onChange={(e) => setFamily(e.target.value)}
-              type="text"
-              className={`${errors.last_name ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.last_name}
+            <div className="">
+              <div className="mb-2 text-sm text-slate-600 font-bold">قیمت فروش</div>
+              <input
+                onChange={(e) => {
+                  setSellPrice(e.target.value.split(",").join(""))
+                  e.target.value = Number(e.target.value.split(",").join("")).toLocaleString()
+                }}
+                type="text"
+                className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              />
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.sell_price}
+              </div>
             </div>
-          </div>
-          <div className="">
-            <div className="mb-2 text-sm text-slate-600 font-bold">شرکت</div>
-            <input
-              onChange={(e) => setCommunity(e.target.value)}
-              type="text"
-              className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.community}
+            <div className="">
+              <div className="mb-2 text-sm text-slate-600 font-bold">عکس</div>
+              <input
+                onChange={(e) => setPic(e.target.files[0])}
+                type="file"
+                accept=".jpg,.png,.webp"
+                className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} pt-1.5 text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              />
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.pic}
+              </div>
             </div>
-          </div>
-        <div className="">
-          <div className="mb-2">
-            <span className=" text-sm text-slate-600 font-bold">نوع</span>
-            <span className="text-red-500">*</span>
-          </div>
-          <select
-              onChange={(e) => setCityId(e.target.value)}
-              type="text"
-              className={`${errors.type ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            >
-              <option value="1" key="">مشتری</option>
-              <option value="2" key="">تامین کننده</option>
-              <option value="3" key="">سهام دار</option>
-              <option value="4" key="">کارمند</option>
-            </select>
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.type}
+            <div className="">
+              <div className="mb-2 text-sm text-slate-600 font-bold">تعداد</div>
+              <input
+                onChange={(e) => setCount(e.target.value)}
+                type="text"
+                defaultValue={1}
+                className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              />
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.count}
+              </div>
             </div>
-        </div>
-          <div>
-            <div className="mb-2">
-              <span className=" text-sm text-slate-600 font-bold">موبایل</span>
-              <span className="text-red-500">*</span>
-            </div>
-            <input
-              onChange={(e) => setMobile(e.target.value)}
-              type="text"
-              className={`${errors.mobile ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.mobile}
-            </div>
-          </div>
-          <div>
-            <div className="mb-3 text-sm text-slate-600 font-bold">
-              تلفن ثابت
-            </div>
-            <input
-              onChange={(e) => setTel(e.target.value)}
-              type="text"
-              className={`${errors.tel ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.tel}
-            </div>
-          </div>
-          <div>
-            <div className="mb-2">
-              <span className=" text-sm text-slate-600 font-bold">کدپستی</span>
-              <span className="text-red-500">*</span>
-            </div>
-            <input
-              onChange={(e) => setPostalCode(e.target.value)}
-              type="text"
-              className={`${errors.postal_code ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.postal_code}
-            </div>
-          </div>
-          <div>
-            <div className="mb-3 text-sm text-slate-600 font-bold">ایمیل</div>
-            <input
-              onChange={(e) => setEmail(e.target.value)}
-              type="email"
-              className={`${errors.email ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.email}
-            </div>
-          </div>
-          <div>
-            <div className="mb-3 text-sm text-slate-600 font-bold">وبسایت</div>
-            <input
-              onChange={(e) => setWebsite(e.target.value)}
-              type="text"
-              className={`${errors.website ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.website}
-            </div>
-          </div>
-          <div>
-            <div className="mb-3 text-sm text-slate-600 font-bold">آدرس</div>
-            <input
-              onChange={(e) => setAddress(e.target.value)}
-              type="text"
-              className={`${errors.address ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            />
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.address}
-            </div>
-          </div>
           <div className="w-full">
-            <div className="mb-2">
-              <span className=" text-sm text-slate-600 font-bold">استان</span>
-              <span className="text-red-500">*</span>
+              <div className="mb-1">
+                <span className=" text-sm text-slate-600 font-bold">انبار ها</span>
+              </div>
+              <select
+                onChange={(e) => setStorageId(e.target.value)}
+                type="text"
+                key={storages}
+                defaultValue={storages[0]?.id}
+                className={`${errors.province_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              >
+                <option value="0" key="">انتخاب انبار</option>
+                {storages?.map((s) => (
+                  <option value={s.id} key={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.storage_id}
+              </div>
             </div>
-            <select
-              onChange={(e) => {
-                setProvinceId(e.target.value);
-                loadCities(e.target.value);
-              }}
-              type="text"
-              className={`${errors.province_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            >
-              <option value="0" key=""></option>
-              {provinces.map((p) => (
-                <option value={p.id} key={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.province_id}
-            </div>
-          </div>
+            
           <div className="w-full">
-            <div className="mb-2">
-              <span className=" text-sm text-slate-600 font-bold">شهر</span>
-              <span className="text-red-500">*</span>
-            </div>           
-            <select
-              onChange={(e) => setCityId(e.target.value)}
-              type="text"
-              className={`${errors.city_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-            >
-              <option value="0" key=""></option>
-              {cities.map((c) => (
-                <option value={c.id} key={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-            <div className="text-red-500 font-bold mt-2 text-sm">
-              {errors.city_id}
+              <div className="mb-1">
+                <span className=" text-sm text-slate-600 font-bold">دسته بندی ها</span>
+              </div>
+              <select
+                onChange={(e) => setCategoryId(e.target.value)}
+                type="text"
+                key={categories}
+                defaultValue={categories[0]?.id}
+                className={`${errors.province_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+              >
+                <option value="0" key="">انتخاب دسته بندی</option>
+                {categories?.map((c) => (
+                  <option value={c.id} key={c.id}>
+                    {c.title}
+                  </option>
+                ))}
+              </select>
+              <div className="text-red-500 font-bold mt-2 text-sm">
+                {errors.storage_id}
+              </div>
             </div>
           </div>
         </div>
-        <div className="flex justify-end">
+          
+        
+        <div className="flex justify-end my-10">
           <button
             onClick={submitForm}
-            className="bg-blue-800 rounded-lg px-4 py-2 text-white shadow-lg"
+            className="bg-blue-700 hover:bg-blue-800 rounded-lg px-4 py-2 text-white shadow-lg"
           >
             ثبت اطلاعات
           </button>
