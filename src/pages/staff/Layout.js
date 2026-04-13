@@ -7,7 +7,8 @@ import Autentication from "../../services/Autentication"
 const StaffLayout = ({children}) => {
         
         const navigate = useNavigate();
-        const { setIsLogin, setActiveMenu, activeMenu } = useContext(PublicContext);
+        const { setIsLogin, setActiveMenu, activeMenu, profile } = useContext(PublicContext);
+        const [showProfile,setShowProfile] = useState(false);
 
         const handleLogout = () => {
                 const autentication = new Autentication()
@@ -27,8 +28,39 @@ const StaffLayout = ({children}) => {
 
         return (
                 <>
-                        <div className="bg-gray-500 h-10 w-full flex justify-end p-1.5">
-                                <div onClick={() => handleLogout()} className="bg-white cursor-pointer rounded w-20 text-sm flex items-center justify-center h-7 text-center">خروج</div>
+                        <div className="bg-gray-500 h-14 w-full flex justify-end p-1.5 px-4 relative">
+                                <div onClick={() => setShowProfile(prev => !prev)} className="bg-white cursor-pointer rounded size-11 text-sm flex items-center justify-center text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" className="size-5"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304l-91.4 0z"/></svg>
+                                </div>
+                                {showProfile && <>
+                                        <div className="absolute z-10 top-[3.2rem] left-5 w-72 py-4 rounded-xl bg-white shadow border">
+                                                <div className="flex px-4 gap-x-4 border-b border-b-zinc-400 pb-4">
+                                                        <div className=" border rounded-full size-16 border-black flex justify-center items-center">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" className="size-7"><path d="M320 128a96 96 0 1 0 -192 0 96 96 0 1 0 192 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM32 480l384 0c-1.2-79.7-66.2-144-146.3-144l-91.4 0c-80 0-145 64.3-146.3 144zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"/></svg>
+                                                        </div>
+                                                        <div>
+                                                                <div className="font-bold text-start mb-2 text-lg">{profile?.name + ' ' + profile?.family}</div>
+                                                                <div className="text-start text-sm text-slate-600 mb-3">{profile?.role}</div>
+                                                                <div className="text-start text-sm text-slate-600">کد پرسنلی: {profile?.personal_code}</div>
+                                                        </div>
+                                                </div>
+                                                <div className="w-full">
+                                                        <button className="w-full flex items-center p-4 transition-all duration-500 hover:bg-zinc-100 gap-x-4">
+                                                                <div className="flex justify-center items-center">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" className="size-5"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464l349.5 0c-8.9-63.3-63.3-112-129-112l-91.4 0c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"/></svg>
+                                                                </div>
+                                                                <span className="text-inherit text-base">ویرایش پروفایل</span>
+                                                        </button>
+                                                        <button onClick={() => handleLogout()} className="w-full flex items-center p-4 transition-all duration-500 hover:bg-zinc-100 gap-x-4 hover:text-red-600">
+                                                                <span>
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" className="size-5 text-inherit"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+                                                                </span>
+                                                                <span className="text-inherit text-base">خروج</span>
+                                                        </button>
+                                                </div>
+                                        </div>
+                                        <div onClick={() => setShowProfile(false)} className="fixed w-full h-full top-0 left-0"></div>
+                                </>}
                         </div>
                         <div className="flex">
                                 <div className="h-screen w-72 border-l">

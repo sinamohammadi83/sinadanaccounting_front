@@ -2,6 +2,7 @@ import { createContext, useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useResolvedPath, useSearchParams } from "react-router-dom"
 import StaffLayout from "../../../pages/staff/Layout";
 import Autentication from "../../../services/Autentication";
+import ProfileService from "../../../services/Profile";
 
 export const PublicContext = createContext();
 const PublicProvider = ({children,setIsLogin}) => {
@@ -13,10 +14,18 @@ const PublicProvider = ({children,setIsLogin}) => {
         const [activeMenu,setActiveMenu] = useState(useResolvedPath().pathname);
         const [deleteModal,setDeleteModal] = useState({})
 
-
+        const Profile = new ProfileService();
+        const [profile,setProfile] = useState({});
 
         useEffect(() => {
-               
+                Profile.show()
+                .then((d) => {
+                        setProfile(d.data.user);
+                })
+                .catch((e) => {
+                        if(e.response?.status === 401)
+                        handleLogout()
+                });
         },[])
 
                 
@@ -108,7 +117,7 @@ const PublicProvider = ({children,setIsLogin}) => {
         }
 
         return (
-                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu}}>
+                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu,profile}}>
                         {showAlert()}
                         {showConfirmDelete()}
                         {children}
