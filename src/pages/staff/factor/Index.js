@@ -68,12 +68,12 @@ const IndexFactor = () => {
                                 </div>
                                 <div className="bg-white h-[30rem] shadow border rounded-lg">
                                         <div className=" w-full">
-                                                <div className="flex justify-between p-4 px-16 pl-20 text-sm text-slate-700 border-b border-b-gray-400">
+                                                <div className="flex justify-between p-4 px-10 pl-20 text-sm text-slate-700 border-b border-b-gray-400">
                                                         <div className="flex w-11/12">
                                                                 <div className="w-10">#</div>
                                                                 <div className="w-32">عنوان</div>
                                                                 <div className="w-32">شخص</div>
-                                                                <div className="w-10">نوع</div>
+                                                                <div className="w-14">نوع</div>
                                                                 <div className="w-28">دسته بندی</div>
                                                                 <div className="w-36">هزینه پرداخت شده</div>
                                                                 <div className="w-28">هزینه کل</div>
@@ -84,17 +84,17 @@ const IndexFactor = () => {
                                                 </div>
                                                 <div className="overflow-y-auto h-[26.5rem]">
                                                         {factors?.map(f => (
-                                                                <div key={f.id} className="flex justify-between items-center p-4 w-full pl-14 pr-16 text-sm last:border-b-0 text-slate-700 border-b border-b-gray-200">
+                                                                <div key={f.id} className="flex justify-between items-center p-4 w-full pl-14 pr-10 text-sm last:border-b-0 text-slate-700 border-b border-b-gray-200">
                                                                         <div className="flex w-11/12 items-center">
                                                                                 <div className="w-10">{f.id}</div>
                                                                                 <div className="w-32">{f.title}</div>
-                                                                                <div className="w-32">{f.person?.first_name}</div>
-                                                                                <div className="w-10">{f.type ? 'خرید' : 'فروش'}</div>
+                                                                                <div className="w-32">{f.person?.first_name + ' ' + f.person?.last_name}</div>
+                                                                                <div className="w-14">{f.type ? 'خرید' : 'فروش'}</div>
                                                                                 <div className="w-28">{f.category?.title}</div>
                                                                                 <div className="w-36">{Number(f?.paid_price).toLocaleString()}</div>
                                                                                 <div className="w-28">{Number(f?.total_price).toLocaleString()}</div>
                                                                                 <div className="w-20">{formatDate(f?.date)}</div>
-                                                                                <div className="w-20">تاریخ سررسید</div>
+                                                                                <div className="w-20 mr-1">{formatDate(f?.due_date)}</div>
                                                                         </div>
                                                                         <div className="flex gap-x-4">
                                                                                 <div>
