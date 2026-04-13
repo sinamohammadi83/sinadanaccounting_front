@@ -200,7 +200,7 @@ const EditFactor = () => {
   return (
     <StaffLayout>
       <div className=" p-10">
-        <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">افزودن فاکتور</div>
+        <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ویرایش فاکتور</div>
         <div className="min-h-[26rem]">
           <div className="grid grid-cols-3 gap-x-2 gap-y-6 w-full mb-10">
             <div>
