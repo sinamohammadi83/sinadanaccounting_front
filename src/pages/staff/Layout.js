@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react"
 import { Link, NavLink, useNavigate } from "react-router-dom"
 import { PublicContext } from "../../components/provider/staff/PublicProvider"
 import Autentication from "../../services/Autentication"
+import Can from "../../components/Can"
 
 const StaffLayout = ({children}) => {
         
@@ -28,7 +29,7 @@ const StaffLayout = ({children}) => {
 
         return (
                 <>
-                        <div className="bg-gray-500 h-14 w-full flex justify-end p-1.5 px-4 relative">
+                        <div className="bg-zinc-400 h-14 w-full flex justify-end p-1.5 px-4 relative shadow">
                                 <div onClick={() => setShowProfile(prev => !prev)} className="bg-white cursor-pointer rounded size-11 text-sm flex items-center justify-center text-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" className="size-5"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304l-91.4 0z"/></svg>
                                 </div>
@@ -64,30 +65,42 @@ const StaffLayout = ({children}) => {
                         </div>
                         <div className="flex">
                                 <div className="h-screen w-72 border-l">
-                                        <Link to={"/persons"} onClick={() => setActiveMenu('/persons')} className={activeMenu === '/persons' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/persons' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>اشخاص</span>
-                                        </Link>
-                                        <Link to={"/products"} onClick={() => setActiveMenu('/products')} className={activeMenu === '/products' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/products' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>انبار</span>
-                                        </Link>
-                                        <Link to={"/factors"} onClick={() => setActiveMenu('/factors')} className={activeMenu === '/factors' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/factors' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>فاکتور</span>
-                                        </Link>
-                                        <Link to={"/staffs"} onClick={() => setActiveMenu('/staffs')} className={activeMenu === '/staffs' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/staffs' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>کارکنان</span>
-                                        </Link>
-                                        <Link to={"/roles"} onClick={() => setActiveMenu('/roles')} className={activeMenu === '/roles' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/roles' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>نقش ها</span>
-                                        </Link>
-                                        <Link to={"/reports"} onClick={() => setActiveMenu('/reports')} className={activeMenu === '/reports' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
-                                                <div className={`${activeMenu === '/reports' ? "bg-white" : "bg-gray-400"} size-2`}></div>
-                                                <span>گزارشات</span>
-                                        </Link>
+                                        <Can permission={'read-person'}>
+                                                <Link to={"/persons"} onClick={() => setActiveMenu('/persons')} className={activeMenu === '/persons' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/persons' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>اشخاص</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-product'}>
+                                                <Link to={"/products"} onClick={() => setActiveMenu('/products')} className={activeMenu === '/products' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/products' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>انبار</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-factor'}>
+                                                <Link to={"/factors"} onClick={() => setActiveMenu('/factors')} className={activeMenu === '/factors' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/factors' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>فاکتور</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-staff'}>
+                                                <Link to={"/staffs"} onClick={() => setActiveMenu('/staffs')} className={activeMenu === '/staffs' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/staffs' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>کارکنان</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-role'}>
+                                                <Link to={"/roles"} onClick={() => setActiveMenu('/roles')} className={activeMenu === '/roles' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/roles' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>نقش ها</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-reports'}>
+                                                <Link to={"/reports"} onClick={() => setActiveMenu('/reports')} className={activeMenu === '/reports' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/reports' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>گزارشات</span>
+                                                </Link>
+                                        </Can>
                                 </div>
                                 <div className="bg-neutral-50/50 w-11/12 h-screen overflow-y-auto pb-5">
                                         {children}
