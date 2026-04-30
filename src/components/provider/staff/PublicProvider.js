@@ -2,6 +2,7 @@ import { createContext, useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useResolvedPath, useSearchParams } from "react-router-dom"
 import StaffLayout from "../../../pages/staff/Layout";
 import Autentication from "../../../services/Autentication";
+import ProfileService from "../../../services/Profile";
 
 export const PublicContext = createContext();
 const PublicProvider = ({children,setIsLogin}) => {
@@ -13,13 +14,31 @@ const PublicProvider = ({children,setIsLogin}) => {
         const [activeMenu,setActiveMenu] = useState(useResolvedPath().pathname);
         const [deleteModal,setDeleteModal] = useState({})
 
+        const Profile = new ProfileService();
+        const [profile,setProfile] = useState({});
+        const [permissions,setPermissions] = useState([]);
 
+        
 
         useEffect(() => {
-               
-        },[])
+                Profile.show()
+                .then((d) => {
+                        setProfile(d.data.user);
+                })
+                .catch((e) => {
+                        if(e.response?.status === 401)
+                        handleLogout()
+                });
 
-                
+                Profile.getPermissions()
+                .then((d) => {
+                        setPermissions(d.data.permissions);
+                })
+                .catch((e) => {
+                        if(e.response?.status === 401)
+                        handleLogout()
+                });
+        },[])
 
         const showAlert = useCallback(() => {
                 if (alert.msg.length > 0){
@@ -27,7 +46,7 @@ const PublicProvider = ({children,setIsLogin}) => {
                                 changeAlertWidth()
                         return (
                                 <div
-                                className={`fixed shadow-md right-10 top-10 w-72 h-14 rounded overflow-hidden text-white flex items-center text-sm font-bold ${alert.type == "success" ? "bg-green-500 " : "bg-red-500 "}`}
+                                className={`fixed z-50 shadow-md right-10 top-10 w-72 h-14 rounded overflow-hidden text-white flex items-center text-sm font-bold ${alert.type == "success" ? "bg-green-500 " : "bg-red-500 "}`}
                                 >
                                         <div className=" px-4">
                                                 {alert.msg}
@@ -108,7 +127,7 @@ const PublicProvider = ({children,setIsLogin}) => {
         }
 
         return (
-                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu}}>
+                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu,profile,permissions}}>
                         {showAlert()}
                         {showConfirmDelete()}
                         {children}
