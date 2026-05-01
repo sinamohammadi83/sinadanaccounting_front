@@ -282,14 +282,14 @@ const CreateFactor = () => {
                 <select
                   onChange={(e) => setType(e.target.value)}
                   type="text"
-                  className={`${errors?.person_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                  className={`${errors?.type ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 >
                   <option value="0" key="">فروش</option>
                   <option value="1" key="">خرید</option>
                   
                 </select>
                 <div className="text-red-500 font-bold mt-2 text-sm">
-                  {errors?.person_id}
+                  {errors?.type}
                 </div>
               </div>
             </div>

@@ -13,6 +13,7 @@ import EditFactor from "../pages/staff/factor/Edit";
 import CreateRole from "../pages/staff/role/Create";
 import IndexRole from "../pages/staff/role/Index";
 import EditRole from "../pages/staff/role/Edit";
+import IndexReport from "../pages/staff/report/Index";
 
 const StaffRouter = ({ setIsLogin }) => {
   return (
@@ -31,6 +32,7 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/role/create" element={<CreateRole />} />
         <Route path="/roles" element={<IndexRole />} />
         <Route path="/role/:roleId" element={<EditRole />} />
+        <Route path="/reports" element={<IndexReport />} />
 
       </Routes>
     </PublicProvider>
