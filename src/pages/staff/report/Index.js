@@ -61,7 +61,7 @@ const IndexReport = () => {
         }
 
         const PopularProducts = {
-                labels : reportData.popular_products?.map(p => p.product.name),
+                labels : reportData.popular_products?.map(p => p.product.name.slice(0,10)),
                 datasets : [
                         {
                                 label : 'کالاهای پر فروش',
@@ -72,7 +72,7 @@ const IndexReport = () => {
         }
 
         const LowCountProduct = {
-                labels : reportData.low_products?.map(p => p.name),
+                labels : reportData.low_products?.map(p => p.name.slice(0,10)),
                 datasets : [
                         {
                                 label : 'کالا های رو به اتمام',

@@ -84,7 +84,7 @@ const IndexProduct = () => {
                                                                         <div key={p.id} className="flex justify-between items-center p-4 w-full pl-14 pr-16 text-sm last:border-b-0 text-slate-700 border-b border-b-gray-200">
                                                                                 <div className="flex items-center">
                                                                                         <div className="w-20">{p.id}</div>
-                                                                                        <div className="w-40">{p.name}</div>
+                                                                                        <div className="w-40 truncate">{p.name}</div>
                                                                                         <div className="w-20"><img className="size-10" src={p.pic} alt={p.name} /></div>
                                                                                         <div className="w-32">{p.category?.title}</div>
                                                                                         <div className="w-40">{p.storage?.name}</div>

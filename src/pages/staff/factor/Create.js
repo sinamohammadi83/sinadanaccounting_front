@@ -29,7 +29,7 @@ const CreateFactor = () => {
   const navigate = useNavigate()
   const [factorProducts,setFactorProducts] = useState([])
   const [products,setProducts] = useState([])
-  const [type,setType] = useState(1)
+  const [type,setType] = useState(0)
   const [showProducts,setShowProducts] = useState(false)
   const Factor = new FactorService();
 
@@ -318,7 +318,7 @@ const CreateFactor = () => {
                                           <button key={pf.id} onClick={() => {
                                             setShowProducts(false)
                                             selectProduct(pf,p)
-                                          }} className="w-full h-10 font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
+                                          }} title={pf.name} className="w-full h-10 truncate font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
                                             {pf.name}
                                           </button>
                                         ))}
