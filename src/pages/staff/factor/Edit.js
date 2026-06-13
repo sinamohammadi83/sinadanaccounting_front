@@ -30,7 +30,7 @@ const EditFactor = () => {
   const navigate = useNavigate();
   const [factorProducts,setFactorProducts] = useState([]);
   const [products,setProducts] = useState([]);
-  const [type,setType] = useState(1);
+  const [type,setType] = useState(0);
   const [showProducts,setShowProducts] = useState(false);
   const Factor = new FactorService();
   const [factorID,setFactorID] = useState(0)
@@ -293,7 +293,8 @@ const EditFactor = () => {
                     e.target.value = Number(e.target.value.split(",").join("")).toLocaleString()
                   }}
                   type="text"
-                  defaultValue={paidPrice}
+                  defaultValue={Number(paidPrice).toLocaleString()}
+                  key={factorProducts}
                   className={`${errors?.paid_price ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 />
                 <div className="text-red-500 font-bold mt-2 text-sm">
@@ -352,7 +353,7 @@ const EditFactor = () => {
                                     </div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'decription',p.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'unit',p.id)} defaultValue={p.unit} className="w-full h-full text-center outline-none" /></div>
-                                    <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'count',p.id)} className="w-full h-full text-center outline-none" /></div>
+                                    <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'count',p.id)} defaultValue={p.count} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-36 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => {
                                       setValue(e.target.value.split(',').join(''),'unit_price',p.id)
                                       e.target.value = Number(e.target.value.split(',').join(''))?.toLocaleString()
