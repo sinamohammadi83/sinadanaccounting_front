@@ -18,6 +18,9 @@ import IndexLedger from "../pages/staff/ledger/Index";
 import CreateStaff from "../pages/staff/staff/Create";
 import IndexStaff from "../pages/staff/staff/Index";
 import EditStaff from "../pages/staff/staff/Edit";
+import CreateAccount from "../pages/staff/account/Create";
+import IndexAccount from "../pages/staff/account/Index";
+import EditAccount from "../pages/staff/account/Edit";
 
 const StaffRouter = ({ setIsLogin }) => {
   return (
@@ -41,6 +44,9 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/staff/create" element={<CreateStaff />} />
         <Route path="/staffs" element={<IndexStaff />} />
         <Route path="/staff/:staffId" element={<EditStaff />} />
+        <Route path="/account/create" element={<CreateAccount />} />
+        <Route path="/accounts" element={<IndexAccount />} />
+        <Route path="/account/:accountId" element={<EditAccount />} />
 
       </Routes>
     </PublicProvider>

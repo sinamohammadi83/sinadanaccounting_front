@@ -1,6 +1,6 @@
 import axios from "axios"
 
-class RoleService {
+class AccountService {
         async index(){
                 return await axios.get(`${process.env.REACT_APP_IP_ADDRESS}/branch/accounts`,{
                         headers : {
@@ -27,8 +27,8 @@ class RoleService {
                 })
         }
 
-        async update(accountId,role){
-                return await axios.post(`${process.env.REACT_APP_IP_ADDRESS}/branch/accounts/${accountId}`,{...role,"_method" : "patch"},{
+        async update(accountId,account){
+                return await axios.post(`${process.env.REACT_APP_IP_ADDRESS}/branch/accounts/${accountId}`,{...account,"_method" : "patch"},{
                         headers : {
                                 Authorization  : `Bearer ${localStorage.getItem("token")}`,
                                 "Content-Type" : "multipart/form-data"
@@ -46,4 +46,4 @@ class RoleService {
 
 }
 
-export default RoleService
+export default AccountService

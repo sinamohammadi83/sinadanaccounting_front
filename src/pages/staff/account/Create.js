@@ -5,36 +5,37 @@ import { useNavigate } from "react-router-dom";
 import { PublicContext } from "../../../components/provider/staff/PublicProvider";
 import StaffLayout from "../Layout";
 import Authorize from "../../../components/Authorize";
+import AccountService from "../../../services/Account";
 
-const CreateRole = () => {
+const CreateAccount = () => {
   const { setAlert, setIsLogin, handleLogout } = useContext(PublicContext);
 
-  const [name, setName] = useState("");
-  const [code, setCode] = useState([]);
-  const [type, setType] = useState([]);
+  const [name, setName] = useState('');
+  const [code, setCode] = useState('');
+  const [type, setType] = useState('');
     const [errors,setErrors] = useState({});
   const navigate = useNavigate()
 
-//   const Role = new RoleService();
+  const Account = new AccountService();
 
   useEffect(() => {
   }, []);
 
   const submitForm = async () => {
     setErrors({});
-    const personData = {
-        title,
-        permission : permissionIds
+    const accountData = {
+        name,
+        type
     };
 
-    Role.create(personData)
+    Account.create(accountData)
       .then((d) => {
         setAlert({
           type: "success",
           msg: d.data.msg,
         });
 
-        navigate("/roles")
+        navigate("/accounts")
       })
       .catch((e) => {
         if (e.response?.status === 422) {
@@ -54,19 +55,11 @@ const CreateRole = () => {
       });
   };
 
-  const checkPermission = (pId) => {
-        setPermissionIds(prev => {
-                const permissionsExists = prev.find(p => p === pId);
-                
-               return   permissionsExists ? prev.filter(p => p !== pId) : [...prev,pId]
-        })
-  }
-
   return (
     <Authorize permission={"create-role"}>
       <StaffLayout>
         <div className=" p-10">
-          <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ایجاد نقش</div>
+          <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ایجاد حساب</div>
           <div className="min-h-[26rem]">
             <div className="grid grid-cols-3 gap-x-2 gap-y-6 w-full mb-10">
               <div>
@@ -74,10 +67,10 @@ const CreateRole = () => {
                 <input
                   onChange={(e) => setName(e.target.value)}
                   type="text"
-                  className={`${errors.title ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                  className={`${errors.name ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 />
                 <div className="text-red-500 font-bold mt-2 text-sm">
-                  {errors.title}
+                  {errors.name}
                 </div>
               </div>
               <div>
@@ -85,7 +78,7 @@ const CreateRole = () => {
                 <select
                   onChange={(e) => setType(e.target.value)}
                   type="text"
-                  className={`${errors.title ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                  className={`${errors.type ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 >
                     <option value={'asset'}>دارایی</option>
                     <option value={'liability'}>بدهی</option>
@@ -113,4 +106,4 @@ const CreateRole = () => {
   );
 };
 
-export default CreateRole;
+export default CreateAccount;
