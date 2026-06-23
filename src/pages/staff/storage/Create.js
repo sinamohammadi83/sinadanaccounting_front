@@ -14,11 +14,8 @@ const CreateProduct = () => {
   const [name, setName] = useState("");
   const [buyPrice, setBuyPrice] = useState("");
   const [sellPrice, setSellPrice] = useState("");
-  const [pic, setPic] = useState("");
   const [count, setCount] = useState(1);
-  const [storageId, setStorageId] = useState("");
   const [categoryId, setCategoryId] = useState("");
-  const [storages,setStorages] = useState([]);
   const [categories,setCategories] = useState([]);
   const [errors,setErrors] = useState({})
   const navigate = useNavigate()
@@ -26,15 +23,6 @@ const CreateProduct = () => {
   useEffect(() => {
     const Product = new ProductService();
 
-    Product.getStorages()
-      .then((d) => {
-        setStorages(d.data.storages);
-        setStorageId(d.data.storages[0].id)
-      })
-      .catch((e) => {
-        if(e.response?.status === 401)
-          handleLogout()
-      });
 
     Product.getCategories()
       .then((d) => {
@@ -53,20 +41,16 @@ const CreateProduct = () => {
     setErrors(prev => ({...prev,name : Validate(name,["required","min:3"],'نام')}));
     setErrors(prev => ({...prev,buy_price : Validate(buyPrice,["required","integer","min:1000"],'قیمت خرید')}));
     setErrors(prev => ({...prev,sell_price : Validate(sellPrice,["required","integer","min:1000"],'قیمت فروش')}));
-    setErrors(prev => ({...prev,pic : Validate(pic,["required"],'عکس')}));
     setErrors(prev => ({...prev,count : Validate(count,["required","integer","min:1"],'تعداد')}));
-    setErrors(prev => ({...prev,storage_id : Validate(storageId,["required"],'انبار')}));
     setErrors(prev => ({...prev,category_id : Validate(categoryId,["required"],'دسته بندی')}));
       
     
-    if(errors.name == "" && errors.buy_price == "" && errors.sell_price == "" && errors.pic == "" && errors.count == "" && errors.storage_id == "" && errors.category_id == ""){
+    if(errors.name == "" && errors.buy_price == "" && errors.sell_price == "" && errors.count == "" && errors.category_id == ""){
       const productData = {
         name,
         buy_price: buyPrice,
         sell_price: sellPrice,
-        pic,
         count,
-        storage_id : storageId,
         category_id : categoryId,
       };
 
@@ -150,18 +134,7 @@ const CreateProduct = () => {
                   {errors.sell_price}
                 </div>
               </div>
-              <div className="">
-                <div className="mb-2 text-sm text-slate-600 font-bold">عکس</div>
-                <input
-                  onChange={(e) => setPic(e.target.files[0])}
-                  type="file"
-                  accept=".jpg,.png,.webp"
-                  className={`${errors.community ? "border-2 border-red-500" : "border-gray-300 border"} pt-1.5 text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-                />
-                <div className="text-red-500 font-bold mt-2 text-sm">
-                  {errors.pic}
-                </div>
-              </div>
+              
               <div className="">
                 <div className="mb-2 text-sm text-slate-600 font-bold">تعداد</div>
                 <input
@@ -174,28 +147,7 @@ const CreateProduct = () => {
                   {errors.count}
                 </div>
               </div>
-            <div className="w-full">
-                <div className="mb-1">
-                  <span className=" text-sm text-slate-600 font-bold">انبار ها</span>
-                </div>
-                <select
-                  onChange={(e) => setStorageId(e.target.value)}
-                  type="text"
-                  key={storages}
-                  defaultValue={storages[0]?.id}
-                  className={`${errors.province_id ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
-                >
-                  <option value="0" key="">انتخاب انبار</option>
-                  {storages?.map((s) => (
-                    <option value={s.id} key={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
-                <div className="text-red-500 font-bold mt-2 text-sm">
-                  {errors.storage_id}
-                </div>
-              </div>
+            
               
             <div className="w-full">
                 <div className="mb-1">
