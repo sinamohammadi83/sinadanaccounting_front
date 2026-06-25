@@ -4,6 +4,7 @@ import { PublicContext } from "../../../components/provider/staff/PublicProvider
 import StaffLayout from "../Layout";
 import Validate, { hasError } from "../../../components/Validate";
 import FactorService from "../../../services/Factor";
+import AccountService from "../../../services/Account";
 import Authorize from "../../../components/Authorize";
 
 const CreateFactor = () => {
@@ -16,8 +17,10 @@ const CreateFactor = () => {
   const [paidPrice, setPaidPrice] = useState(0);
   const [personId, setPersonId] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [accountId, setAccountId] = useState("");
   const [persons,setPersons] = useState([]);
   const [categories,setCategories] = useState([]);
+  const [storages,setStorages] = useState([]);
   const [errors,setErrors] = useState({
     title : '',
     date : '',
@@ -31,6 +34,7 @@ const CreateFactor = () => {
   const [products,setProducts] = useState([])
   const [type,setType] = useState(0)
   const [showProducts,setShowProducts] = useState(false)
+  const [showStorage,setShowStorage] = useState(false)
   const Factor = new FactorService();
 
   useEffect(() => {
@@ -38,6 +42,15 @@ const CreateFactor = () => {
     Factor.getPersons()
       .then((d) => {
         setPersons(d.data.persons);
+      })
+      .catch((e) => {
+        if(e.response?.status === 401)
+          handleLogout()
+      });
+
+    Factor.getStorages()
+      .then((d) => {
+        setStorages(d.data.storages);
       })
       .catch((e) => {
         if(e.response?.status === 401)
@@ -83,7 +96,7 @@ const CreateFactor = () => {
         paid_price: paidPrice,
         person_id : personId,
         category_id : categoryId,
-        products : factorProducts
+        products : factorProducts,
       };
 
 
@@ -152,10 +165,20 @@ const CreateFactor = () => {
 
   const selectProduct = (pf,p) => {
     const newData = {
+      product_code : pf.product_code,
       product_id : pf.id,
       name : pf.name,
       unit : 'عدد',
       unit_price : type === 0 ? pf.sell_price : pf.buy_price
+    }
+
+    setFactorProducts(prev => prev.map(fp => fp.id === p.id ? {...fp,...newData} : fp))
+  }
+
+  const selectStorage = (s,p) => {
+    const newData = {
+        storage_id : s.id,
+        storage_name : s.name
     }
 
     setFactorProducts(prev => prev.map(fp => fp.id === p.id ? {...fp,...newData} : fp))
@@ -292,14 +315,15 @@ const CreateFactor = () => {
                   {errors?.type}
                 </div>
               </div>
+            
             </div>
           </div>
-
           <div className="bg-white w-full min-h-56 rounded shadow border">
                   <div className="flex border-b border-b-gray-400 text-sm font-bold text-slate-600">
                                   <div className="w-10 h-10 border-l flex justify-center items-center">#</div>
+                                  <div className="w-32 h-10 border-l flex justify-center items-center">کد کالا</div>
                                   <div className="w-72 h-10 border-l flex justify-center items-center">نام کالا</div>
-                                  <div className="w-72 h-10 border-l flex justify-center items-center">توضیحات</div>
+                                  <div className="w-72 h-10 border-l flex justify-center items-center">انبار</div>
                                   <div className="w-20 h-10 border-l flex justify-center items-center">واحد</div>
                                   <div className="w-20 h-10 border-l flex justify-center items-center">تعداد</div>
                                   <div className="w-36 h-10 border-l flex justify-center items-center">قیمت پایه</div>
@@ -311,6 +335,7 @@ const CreateFactor = () => {
                   {factorProducts?.map((p,i) => (
                       <div key={p.id} className="flex border-b border-b-gray-200 text-sm text-slate-800">
                                     <div className="w-10 h-10 border-l flex justify-center items-center">{p.id}</div>
+                                    <div className="w-32 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'product_code',p.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center relative">
                                       <input type="text" key={p.name} defaultValue={p.name} onClick={() => setShowProducts(true)} onChange={(e) => findProduct(e.target.value)} className="w-full h-full px-4 outline-none" />
                                       {showProducts && <div className="absolute w-72 top-10 right-0 h-56 shadow-lg border bg-white rounded-md">
@@ -324,7 +349,20 @@ const CreateFactor = () => {
                                         ))}
                                       </div>}
                                     </div>
-                                    <div className="w-72 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'decription',p.id)} className="w-full h-full text-center outline-none" /></div>
+                                    <div className="w-72 h-10 border-l flex justify-center items-center relative">
+                                      <input type="text" key={p.name} defaultValue={p.storage_name} onClick={() => setShowStorage(true)} className="w-full h-full px-4 outline-none" />
+                                      {showStorage && <div className="absolute w-72 top-10 right-0 h-56 shadow-lg border bg-white rounded-md">
+                                        {storages?.map(s => (
+                                          <button key={s.id} onClick={() => {
+                                            setShowStorage(false)
+                                            selectStorage(s,p)
+                                            
+                                          }} title={s.name} className="w-full h-10 truncate font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
+                                            {s.name}
+                                          </button>
+                                        ))}
+                                      </div>}
+                                    </div>
                                     <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'unit',p.id)} defaultValue={p.unit} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'count',p.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-36 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => {

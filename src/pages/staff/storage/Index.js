@@ -70,6 +70,7 @@ const IndexProduct = () => {
                                                                 <div className="flex">
                                                                         <div className="w-20">#</div>
                                                                         <div className="w-40">نام کالا</div>
+                                                                        <div className="w-40">کد کالا</div>
                                                                         <div className="w-32">دسته بندی</div>
                                                                         <div className="w-32">قیمت خرید</div>
                                                                         <div className="w-32">قیمت فروش</div>
@@ -83,6 +84,7 @@ const IndexProduct = () => {
                                                                                 <div className="flex items-center">
                                                                                         <div className="w-20">{p.id}</div>
                                                                                         <div className="w-40 truncate">{p.name}</div>
+                                                                                        <div className="w-40 truncate">{p.product_code}</div>
                                                                                         <div className="w-32">{p.category?.title}</div>
                                                                                         <div className="w-32 pr-1">{Number(p.buy_price).toLocaleString()}</div>
                                                                                         <div className="w-32 pr-1">{Number(p.sell_price).toLocaleString()}</div>

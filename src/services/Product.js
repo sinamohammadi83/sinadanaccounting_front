@@ -43,14 +43,6 @@ class ProductService {
                         }
                 })
         }
-
-        async getStorages(){
-                return await axios.get(`${process.env.REACT_APP_IP_ADDRESS}/branch/storages`,{
-                        headers : {
-                                Authorization  : `Bearer ${localStorage.getItem("token")}`
-                        }
-                })
-        }
         
         async getCategories(){
                 return await axios.get(`${process.env.REACT_APP_IP_ADDRESS}/branch/categories`,{

@@ -17,7 +17,9 @@ const CreateProduct = () => {
   const [count, setCount] = useState(1);
   const [categoryId, setCategoryId] = useState("");
   const [categories,setCategories] = useState([]);
+  const [productCode,setProductCode] = useState('')
   const [errors,setErrors] = useState({})
+  
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -52,6 +54,7 @@ const CreateProduct = () => {
         sell_price: sellPrice,
         count,
         category_id : categoryId,
+        product_code:productCode
       };
 
       const Product = new ProductService();
@@ -103,6 +106,18 @@ const CreateProduct = () => {
                 />
                 <div className="text-red-500 font-bold mt-2 text-sm">
                   {errors.name}
+                </div>
+              </div>
+              <div className="">
+                <div className="mb-2 text-sm text-slate-600 font-bold">کد کالا</div>
+                <input
+                  onChange={(e) => setProductCode(e.target.value)}
+                  type="text"
+                  defaultValue={''}
+                  className={`${errors.product_code ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                />
+                <div className="text-red-500 font-bold mt-2 text-sm">
+                  {errors.product_code}
                 </div>
               </div>
               
