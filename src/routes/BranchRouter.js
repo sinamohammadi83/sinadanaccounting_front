@@ -23,6 +23,7 @@ import IndexAccount from "../pages/staff/account/Index";
 import EditAccount from "../pages/staff/account/Edit";
 import CreateDocument from "../pages/staff/document/Create";
 import IndexDocument from "../pages/staff/document/Index";
+import EditDocument from "../pages/staff/document/Edit";
 
 const StaffRouter = ({ setIsLogin }) => {
   return (
@@ -51,6 +52,8 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/account/:accountId" element={<EditAccount />} />
         <Route path="/document/create" element={<CreateDocument />} />
         <Route path="/documents" element={<IndexDocument />} />
+        <Route path="/document/:documentId" element={<EditDocument />} />
+
 
       </Routes>
     </PublicProvider>

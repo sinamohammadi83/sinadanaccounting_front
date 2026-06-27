@@ -103,6 +103,7 @@ const CreateDocument = () => {
       id : documentRows.length + 1,
       account_id : 0,
       account_name : '',
+      account_code : '',
       description : '',
       debtor : 0,
       creditor : 0,
@@ -127,12 +128,14 @@ const CreateDocument = () => {
     const newData = {
       code : a.code,
       account_id : a.id,
-      name : a.name,
+      account_name : a.name,
+      account_code : a.code,
     }
     
     setDocumentRows(prev => prev.map(d => d.id === dr.id ? {...d,...newData} : d))
   }
 
+  
 
   return (
     <Authorize permission={"create-factor"}>
@@ -223,9 +226,9 @@ const CreateDocument = () => {
                   {documentRows?.map((dr,i) => (
                       <div key={dr.id} className="flex border-b border-b-gray-200 text-sm text-slate-800">
                                     <div className="w-10 h-10 border-l flex justify-center items-center">{dr.id}</div>
-                                    <div className="w-32 h-10 border-l flex justify-center items-center"><input type="text" value={dr.code} onChange={(e) => setValue(e.target.value,'code',dr.id)} className="w-full h-full text-center outline-none" /></div>
+                                    <div className="w-32 h-10 border-l flex justify-center items-center"><input type="text" value={dr.code} onChange={(e) => setValue(e.target.value,'account_code',dr.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center relative">
-                                      <input type="text" key={dr.name} defaultValue={dr.name} onClick={() => setShowAccounts(true)} onChange={(e) => findDocument(e.target.value)} className="w-full h-full px-4 outline-none" />
+                                      <input type="text" key={dr.account_name} defaultValue={dr.account_name} onClick={() => setShowAccounts(true)} onChange={(e) => findDocument(e.target.value)} className="w-full h-full px-4 outline-none" />
                                       {showAccounts && <div className="absolute w-72 top-10 right-0 h-56 shadow-lg border bg-white rounded-md">
                                         {accounts?.map(a => (
                                           <button key={a.id} onClick={() => {

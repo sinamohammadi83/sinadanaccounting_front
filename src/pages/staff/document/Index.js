@@ -75,14 +75,14 @@ const IndexDocument = () => {
                                         <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500 flex justify-between">
                                                 <div>سند ها</div>
                                                 <Can permission={"create-factor"}>
-                                                        <Link to={"/factor/create"} className="font-bold text-xl text-white bg-lime-500 px-4 py-1 rounded-md">+</Link>
+                                                        <Link to={"/document/create"} className="font-bold text-xl text-white bg-lime-500 px-4 py-1 rounded-md">+</Link>
                                                 </Can>
                                         </div>
                                         <div className="bg-white h-[30rem] shadow border rounded-lg">
                                                 <div className=" w-full">
                                                         <div className="flex justify-between p-4 px-10 pl-20 text-sm text-slate-700 border-b border-b-gray-400">
                                                                 <div className="flex w-11/12">
-                                                                        <div className="w-10">#</div>
+                                                                        <div className="w-14">#</div>
                                                                         <div className="w-32">عنوان</div>
                                                                         <div className="w-32">کامند</div>
                                                                         <div className="w-32">تایید توسط</div>
@@ -97,19 +97,19 @@ const IndexDocument = () => {
                                                                 {documents?.map(d => (
                                                                         <div key={d.id} className="flex justify-between items-center p-4 w-full pl-14 pr-10 text-sm last:border-b-0 text-slate-700 border-b border-b-gray-200">
                                                                                 <div className="flex w-11/12 items-center">
-                                                                                        <div className="w-10">{d.id}</div>
+                                                                                        <div className="w-14">{d.id}</div>
                                                                                         <div className="w-32">{d.title}</div>
                                                                                         <div className="w-32">{d.staff?.name + ' ' + d.staff?.family}</div>
-                                                                                        <div className="w-32">{d.accept_staff?.name + ' ' + d.accept_staff?.family}</div>
-                                                                                        <div className="w-14">{d.type ? 'خرید' : 'فروش'}</div>
-                                                                                        <div className="w-28">{handleStatus(d.type)}</div>
+                                                                                        <div className="w-32">{d.accept_staff ? (d.accept_staff?.name + ' ' + d.accept_staff?.family) : ''}</div>
+                                                                                        <div className="w-28">{d.type == 1 ? 'خرید' : 'فروش'}</div>
+                                                                                        <div className="w-36">{handleStatus(d.type)}</div>
                                                                                         <div className="w-20">{formatDate(d?.date)}</div>
                                                                                         <div className="w-20 mr-1">{formatDate(d?.due_date)}</div>
                                                                                 </div>
                                                                                 <div className="flex gap-x-4">
                                                                                         <div>
                                                                                                 <Can permission={"edit-factor"}>
-                                                                                                        <Link to={`/factor/${d.id}`} className=" bg-purple-400 hover:bg-purple-500 hover:text-white rounded-full h-8 w-8 flex justify-center items-center">
+                                                                                                        <Link to={`/document/${d.id}`} className=" bg-purple-400 hover:bg-purple-500 hover:text-white rounded-full h-8 w-8 flex justify-center items-center">
                                                                                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="size-4 text-inherit" fill="currentColor"><path d="M36.4 360.9L13.4 439 1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1L73 498.6l78.1-23c12.4-3.6 23.7-9.9 33.4-18.4c1.4-1.2 2.7-2.5 4-3.8L492.7 149.3c21.9-21.9 24.6-55.6 8.2-80.5c-2.3-3.5-5.1-6.9-8.2-10L453.3 19.3c-25-25-65.5-25-90.5 0L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4zm46 13.5c1.7-5.6 4.5-10.8 8.4-15.2c.6-.6 1.1-1.2 1.7-1.8L321 129 383 191 154.6 419.5c-4.7 4.7-10.6 8.2-17 10.1l-23.4 6.9L59.4 452.6l16.1-54.8 6.9-23.4z"/></svg>
                                                                                                         </Link>
                                                                                                 </Can>
