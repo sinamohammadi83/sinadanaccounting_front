@@ -96,6 +96,12 @@ const StaffLayout = ({children}) => {
                                                 </Link>
                                         </Can>
                                         {/* <Can permission={'read-role'}> */}
+                                                <Link to={"/documents"} onClick={() => setActiveMenu('/documents')} className={activeMenu === '/documents' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/documents' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>سند</span>
+                                                </Link>
+                                        {/* </Can> */}
+                                        {/* <Can permission={'read-role'}> */}
                                                 <Link to={"/ledgers"} onClick={() => setActiveMenu('/ledgers')} className={activeMenu === '/ledgers' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/ledgers' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>دریافت و پرداخت</span>
