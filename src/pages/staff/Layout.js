@@ -119,6 +119,18 @@ const StaffLayout = ({children}) => {
                                                         <span>گزارشات</span>
                                                 </Link>
                                         </Can>
+                                        <Can permission={'read-reports'}>
+                                                <Link to={"/backup"} onClick={() => setActiveMenu('/backup')} className={activeMenu === '/backup' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/backup' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>پشتیان گیری</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'read-reports'}>
+                                                <Link to={"/restore"} onClick={() => setActiveMenu('/restore')} className={activeMenu === '/restore' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/restore' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>بازیابی</span>
+                                                </Link>
+                                        </Can>
                                 </div>
                                 <div className="bg-neutral-50/50 w-11/12 h-screen overflow-y-auto pb-5">
                                         {children}

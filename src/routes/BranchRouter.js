@@ -24,6 +24,8 @@ import EditAccount from "../pages/staff/account/Edit";
 import CreateDocument from "../pages/staff/document/Create";
 import IndexDocument from "../pages/staff/document/Index";
 import EditDocument from "../pages/staff/document/Edit";
+import Restore from "../pages/staff/Restore";
+import Backup from "../pages/staff/Backup";
 
 const StaffRouter = ({ setIsLogin }) => {
   return (
@@ -53,6 +55,8 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/document/create" element={<CreateDocument />} />
         <Route path="/documents" element={<IndexDocument />} />
         <Route path="/document/:documentId" element={<EditDocument />} />
+        <Route path="/restore" element={<Restore/>} />
+        <Route path="/backup" element={<Backup/>} />
 
 
       </Routes>
