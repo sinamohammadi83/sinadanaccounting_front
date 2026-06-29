@@ -9,6 +9,14 @@ class ReportService {
                 })
         }
 
+        async filter(from,to){
+                return await axios.get(`${process.env.REACT_APP_IP_ADDRESS}/branch/reports/filter?from=${from}&to=${to}`,{
+                        headers : {
+                                Authorization  : `Bearer ${localStorage.getItem("token")}`
+                        }
+                })
+        }
+
         
 }
 
