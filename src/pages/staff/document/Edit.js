@@ -150,10 +150,8 @@ const EditDocument = () => {
     setDocumentRows(prev => prev.map(d => d.id === dr.id ? {...d,...newData} : d))
   }
 
-    console.log(documentRows);
-
   return (
-    <Authorize permission={"create-factor"}>
+    <Authorize permission={"create-document"}>
       <StaffLayout>
         <div className=" p-10">
           <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ویرایش سند</div>
@@ -238,14 +236,17 @@ const EditDocument = () => {
                     <div className="w-10 h-10 border-l flex justify-center items-center">#</div>
                     <div className="w-32 h-10 border-l flex justify-center items-center">کد حساب</div>
                     <div className="w-72 h-10 border-l flex justify-center items-center">نام حساب</div>
+                    <div className="w-72 h-10 border-l flex justify-center items-center">طرف حساب</div>
                     <div className="w-72 h-10 border-l flex justify-center items-center">توضیحات</div>
-                    <div className="w-36 h-10 border-l flex justify-center items-center">بدهکار</div>
-                    <div className="w-36 h-10 border-l flex justify-center items-center">بستانکار</div>
+                    <div className="w-36 h-10 border-l flex justify-center items-center">مبلغ</div>
+                    <div className="w-36 h-10 border-l flex justify-center items-center">جهت</div>
                     <div className="w-36 h-10 flex justify-center items-center">عملیات</div>
                   </div>
                   {documentRows?.map((dr,i) => (
                       <div key={dr.id} className="flex border-b border-b-gray-200 text-sm text-slate-800">
-                                    <div className="w-10 h-10 border-l flex justify-center items-center">{dr.id}</div>
+                                    
+                                    {console.log(dr)
+                                    }<div className="w-10 h-10 border-l flex justify-center items-center">{dr.id}</div>
                                     <div className="w-32 h-10 border-l flex justify-center items-center"><input type="text" value={dr.account_code} onChange={(e) => setValue(e.target.value,'account_code',dr.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center relative">
                                       <input type="text" key={dr.account_name} defaultValue={dr.account_name} onClick={() => setShowAccounts(true)} onChange={(e) => findDocument(e.target.value)} className="w-full h-full px-4 outline-none" />
@@ -260,15 +261,16 @@ const EditDocument = () => {
                                         ))}
                                       </div>}
                                     </div>
+                                    <div className="w-72 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'detail_account_name',dr.id)} defaultValue={dr.detail_account?.name} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'description',dr.id)} defaultValue={dr.description} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-36 h-10 border-l flex justify-center items-center"><input type="text"  onChange={(e) => {
-                                      setValue(e.target.value.split(',').join(''),'debtor',dr.id)
+                                      setValue(e.target.value.split(',').join(''),'acmount',dr.id)
                                       e.target.value = Number(e.target.value.split(',').join(''))?.toLocaleString()
-                                      }} defaultValue={Number(dr.debtor)?.toLocaleString('')} className="w-full h-full text-center outline-none" /></div>
+                                      }} defaultValue={Number(dr.amount)?.toLocaleString('')} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-36 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => {
-                                      setValue(e.target.value.split(',').join(''),'creditor',dr.id)
+                                      setValue(e.target.value.split(',').join(''),'direction',dr.id)
                                       e.target.value = Number(e.target.value?.split(',').join(''))?.toLocaleString()
-                                      }} defaultValue={Number(dr.creditor)?.toLocaleString('')} className="w-full h-full text-center outline-none" /></div>
+                                      }} defaultValue={dr.direction === 'creditor' ? 'بستانکار' : 'بدهکار' } className="w-full h-full text-center outline-none" /></div>
                                    
                                     <div className="w-36 h-10 flex justify-center items-center">
                                       <button onClick={() => setDeleteModal({

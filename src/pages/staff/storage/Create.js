@@ -40,53 +40,45 @@ const CreateProduct = () => {
   const submitForm = async () => {
     setErrors({});
     
-    setErrors(prev => ({...prev,name : Validate(name,["required","min:3"],'نام')}));
-    setErrors(prev => ({...prev,buy_price : Validate(buyPrice,["required","integer","min:1000"],'قیمت خرید')}));
-    setErrors(prev => ({...prev,sell_price : Validate(sellPrice,["required","integer","min:1000"],'قیمت فروش')}));
-    setErrors(prev => ({...prev,count : Validate(count,["required","integer","min:1"],'تعداد')}));
-    setErrors(prev => ({...prev,category_id : Validate(categoryId,["required"],'دسته بندی')}));
-      
-    
-    if(errors.name == "" && errors.buy_price == "" && errors.sell_price == "" && errors.count == "" && errors.category_id == ""){
-      const productData = {
-        name,
-        buy_price: buyPrice,
-        sell_price: sellPrice,
-        count,
-        category_id : categoryId,
-        product_code:productCode
-      };
+    const productData = {
+      name,
+      buy_price: buyPrice,
+      sell_price: sellPrice,
+      count,
+      category_id : categoryId,
+      product_code:productCode
+    };
 
-      const Product = new ProductService();
+    const Product = new ProductService();
 
-      Product.create(productData)
-        .then((d) => {
+    Product.create(productData)
+      .then((d) => {
+        setAlert({
+          type: "success",
+          msg: d.data.msg,
+        });
+
+        navigate("/products")
+      })
+      .catch((e) => {
+        if(e.response?.status === 401)
+          handleLogout()
+        if (e.response?.status === 422) {
           setAlert({
-            type: "success",
-            msg: d.data.msg,
+            type: "error",
+            msg: "خطایی در فرم وجود دارد",
           });
 
-          navigate("/products")
-        })
-        .catch((e) => {
-          if(e.response?.status === 401)
-            handleLogout()
-          if (e.response?.status === 422) {
-            setAlert({
-              type: "error",
-              msg: "خطایی در فرم وجود دارد",
-            });
+          setErrors(e.response.data.errors);
+        }else{
+          setAlert({
+            type: "error",
+            msg: e.message?? e.response.message,
+          });
 
-            setErrors(e.response.data.errors);
-          }else{
-            setAlert({
-              type: "error",
-              msg: e.message?? e.response.message,
-            });
-
-          }
-        });
-      }
+        }
+      });
+      
   };
 
 

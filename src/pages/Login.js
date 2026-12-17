@@ -26,7 +26,6 @@ const Login = ({setIsLogin}) => {
                         navigate("/")
                 }).catch(err => {
                         setLoading(false)
-                        console.log(err);
                         
                 })
         }

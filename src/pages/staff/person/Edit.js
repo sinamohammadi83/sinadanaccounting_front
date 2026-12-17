@@ -37,7 +37,8 @@ const EditPerson = () => {
         setProvinces(d.data.provinces);
       })
       .catch((e) => {});
-        Person.getPerson(personId)
+
+      Person.getPerson(personId)
       .then((d) => {
         const person = d.data.person
         setTitle(person.title);

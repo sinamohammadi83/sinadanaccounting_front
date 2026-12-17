@@ -48,7 +48,7 @@ const Backup = () => {
   };
 
   return (
-    <Authorize permission={"create-role"}>
+    <Authorize permission={"backup"}>
       <StaffLayout>
         <div className=" p-10">
           <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">پشتیبان گیری اطلاعات</div>

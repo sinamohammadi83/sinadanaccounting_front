@@ -115,7 +115,7 @@ const EditStaff = () => {
   };
 
     return (
-      <Authorize permission={"create-person"}>
+      <Authorize permission={"edit-staff"}>
         <StaffLayout>
           <div className=" p-10">
             <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ویرایش کارمند</div>

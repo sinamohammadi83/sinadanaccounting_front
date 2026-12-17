@@ -7,7 +7,7 @@ import FactorService from "../../../services/Factor";
 import Authorize from "../../../components/Authorize";
 
 const EditFactor = () => {
-  const { setAlert, setIsLogin, handleLogout, setDeleteModal } = useContext(PublicContext);
+  const { setAlert, setIsLogin, handleLogout, setDeleteModal, formatDate } = useContext(PublicContext);
 
   const { factorId } = useParams();
   const [name, setName] = useState("");
@@ -34,13 +34,16 @@ const EditFactor = () => {
   const [showProducts,setShowProducts] = useState(false);
   const Factor = new FactorService();
   const [factorID,setFactorID] = useState(0)
+  const [showStorage,setShowStorage] = useState(false)
+  const [storages,setStorages] = useState([]);
+
 
   useEffect(() => {
 
         Factor.show(factorId)
         .then((d) => {
                 const factor = d.data.factor;
-
+                
                 setFactorID(factor.id)
                 setTitle(factor.title);
                 setCategoryId(factor.category_id);
@@ -56,6 +59,14 @@ const EditFactor = () => {
                 if(e.response?.status === 401)
                 handleLogout()
         });
+    Factor.getStorages()
+      .then((d) => {
+        setStorages(d.data.storages);
+      })
+      .catch((e) => {
+        if(e.response?.status === 401)
+          handleLogout()
+      });
     Factor.getPersons()
       .then((d) => {
         setPersons(d.data.persons);
@@ -104,7 +115,7 @@ const EditFactor = () => {
         paid_price: paidPrice,
         person_id : personId,
         category_id : categoryId,
-        products : factorProducts
+        products : factorProducts,
       };
 
 
@@ -160,8 +171,6 @@ const EditFactor = () => {
     setFactorProducts(prev => prev.filter(fp => fp.id !== pId))
   }
 
-
-
   const findProduct = (q) => {
         Factor.findProduct(q)
         .then(d => {
@@ -177,6 +186,15 @@ const EditFactor = () => {
       name : pf.name,
       unit : 'عدد',
       unit_price : type === 0 ? pf.sell_price : pf.buy_price
+    }
+
+    setFactorProducts(prev => prev.map(fp => fp.id === p.id ? {...fp,...newData} : fp))
+  }
+
+  const selectStorage = (s,p) => {
+    const newData = {
+        storage_id : s.id,
+        storage_name : s.name
     }
 
     setFactorProducts(prev => prev.map(fp => fp.id === p.id ? {...fp,...newData} : fp))
@@ -266,7 +284,8 @@ const EditFactor = () => {
                 <input
                   onChange={(e) => setDate(e.target.value)}
                   type="text"
-                  defaultValue={date}
+                  defaultValue={formatDate(date)}
+                  key={date}
                   className={`${errors?.date ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 />
                 <div className="text-red-500 font-bold mt-2 text-sm">
@@ -278,7 +297,8 @@ const EditFactor = () => {
                 <input
                   onChange={(e) => setDueDate(e.target.value)}
                   type="text"
-                  defaultValue={dueDate}
+                  defaultValue={formatDate(dueDate)}
+                  key={dueDate}
                   className={`${errors?.due_date ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
                 />
                 <div className="text-red-500 font-bold mt-2 text-sm">
@@ -313,7 +333,8 @@ const EditFactor = () => {
                 >
                   <option value="0" key="">فروش</option>
                   <option value="1" key="">خرید</option>
-                  
+                  <option value="2" key="">برگشت از فروش</option>
+                  <option value="3" key="">برگشت از خرید</option>
                 </select>
                 <div className="text-red-500 font-bold mt-2 text-sm">
                   {errors?.person_id}
@@ -323,10 +344,11 @@ const EditFactor = () => {
           </div>
 
           <div className="bg-white w-full min-h-56 rounded shadow border">
-                  <div className="flex border-b border-b-gray-400 text-sm font-bold text-slate-600">
+                   <div className="flex border-b border-b-gray-400 text-sm font-bold text-slate-600">
                                   <div className="w-10 h-10 border-l flex justify-center items-center">#</div>
+                                  <div className="w-32 h-10 border-l flex justify-center items-center">کد کالا</div>
                                   <div className="w-72 h-10 border-l flex justify-center items-center">نام کالا</div>
-                                  <div className="w-72 h-10 border-l flex justify-center items-center">توضیحات</div>
+                                  <div className="w-72 h-10 border-l flex justify-center items-center">انبار</div>
                                   <div className="w-20 h-10 border-l flex justify-center items-center">واحد</div>
                                   <div className="w-20 h-10 border-l flex justify-center items-center">تعداد</div>
                                   <div className="w-36 h-10 border-l flex justify-center items-center">قیمت پایه</div>
@@ -338,6 +360,7 @@ const EditFactor = () => {
                   {factorProducts?.map((p,i) => (
                       <div key={p.id} className="flex border-b border-b-gray-200 text-sm text-slate-800">
                                     <div className="w-10 h-10 border-l flex justify-center items-center">{p.id}</div>
+                                    <div className="w-32 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'product_code',p.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-72 h-10 border-l flex justify-center items-center relative">
                                       <input type="text" key={p.name} defaultValue={p.name} onClick={() => setShowProducts(true)} onChange={(e) => findProduct(e.target.value)} className="w-full h-full px-4 outline-none" />
                                       {showProducts && <div className="absolute w-72 top-10 right-0 h-56 shadow-lg border bg-white rounded-md">
@@ -345,15 +368,28 @@ const EditFactor = () => {
                                           <button key={pf.id} onClick={() => {
                                             setShowProducts(false)
                                             selectProduct(pf,p)
-                                          }} className="w-full h-10 font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
+                                          }} title={pf.name} className="w-full h-10 truncate font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
                                             {pf.name}
                                           </button>
                                         ))}
                                       </div>}
                                     </div>
-                                    <div className="w-72 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'decription',p.id)} className="w-full h-full text-center outline-none" /></div>
+                                    <div className="w-72 h-10 border-l flex justify-center items-center relative">
+                                      <input type="text" key={p.name} defaultValue={p.storage_name} onClick={() => setShowStorage(true)} className="w-full h-full px-4 outline-none" />
+                                      {showStorage && <div className="absolute w-72 top-10 right-0 h-56 shadow-lg border bg-white rounded-md">
+                                        {storages?.map(s => (
+                                          <button key={s.id} onClick={() => {
+                                            setShowStorage(false)
+                                            selectStorage(s,p)
+                                            
+                                          }} title={s.name} className="w-full h-10 truncate font-bold flex justify-start items-center p-4 border-b last:border-b-0 hover:bg-gray-100 transition-all duration-500">
+                                            {s.name}
+                                          </button>
+                                        ))}
+                                      </div>}
+                                    </div>
                                     <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'unit',p.id)} defaultValue={p.unit} className="w-full h-full text-center outline-none" /></div>
-                                    <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => setValue(e.target.value,'count',p.id)} defaultValue={p.count} className="w-full h-full text-center outline-none" /></div>
+                                    <div className="w-20 h-10 border-l flex justify-center items-center"><input type="text" defaultValue={p.count} onChange={(e) => setValue(e.target.value,'count',p.id)} className="w-full h-full text-center outline-none" /></div>
                                     <div className="w-36 h-10 border-l flex justify-center items-center"><input type="text" onChange={(e) => {
                                       setValue(e.target.value.split(',').join(''),'unit_price',p.id)
                                       e.target.value = Number(e.target.value.split(',').join(''))?.toLocaleString()

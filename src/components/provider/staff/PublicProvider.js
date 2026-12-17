@@ -3,6 +3,7 @@ import { Link, useNavigate, useResolvedPath, useSearchParams } from "react-route
 import StaffLayout from "../../../pages/staff/Layout";
 import Autentication from "../../../services/Autentication";
 import ProfileService from "../../../services/Profile";
+import Jalali from "jalali"
 
 export const PublicContext = createContext();
 const PublicProvider = ({children,setIsLogin}) => {
@@ -126,8 +127,15 @@ const PublicProvider = ({children,setIsLogin}) => {
                 resetDeleteModal()
         }
 
+        const formatDate = (date) => {
+                const expDate = date.split('-');
+                const newDate = Jalali.convert(expDate[0],expDate[1],expDate[2]);
+
+                return newDate.y + '/' + newDate.m + '/' + newDate.d;
+        }
+
         return (
-                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu,profile,permissions}}>
+                <PublicContext.Provider value={{setIsLogin,setAlert,setDeleteModal,handleLogout,setActiveMenu,activeMenu,profile,permissions,formatDate}}>
                         {showAlert()}
                         {showConfirmDelete()}
                         {children}

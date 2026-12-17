@@ -28,19 +28,7 @@ const CreateStaff = () => {
   const [errors,setErrors] = useState({})
   const navigate = useNavigate();
   const Staff = new StaffService();
-  // const schema = yup.object().shape({
-  //   name : yup.string().required('نام الزامی است'),
-  //   family : yup.string().required('نام خانوادگی الزامی است'),
-  //   national_code : yup.string().required('کد ملی الزامی است').length(10,'کد ملی باید 10 رقمی باشد'),
-  //   education : yup.string().required('تحصیلات الزامی است').min(1,'تحصیلات الزامی است').oneOf(['دیپلم','لیسانس','فوق لیسانس','دکتری'],'تحصیلات باید یکی از این موارد باشد : ${values}'),
-  //   role : yup.string().required('سمت الزامی است'),
-  //   father_name : yup.string().required('نام پدر الزامی است'),
-  //   address : yup.string().required('آدرس الزامی است')
-  // })
 
-  // const { register, handleSubmit, formState : { errors } } = useForm({
-  //   resolver : yupResolver(schema)
-  // })
   useEffect(() => {
     const Role = new RoleService();
 
@@ -103,7 +91,7 @@ const CreateStaff = () => {
   };
 
     return (
-      <Authorize permission={"create-person"}>
+      <Authorize permission={"create-staff"}>
         <StaffLayout>
           <div className=" p-10">
             <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ایجاد کارمند</div>

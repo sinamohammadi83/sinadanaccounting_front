@@ -61,6 +61,17 @@ const IndexFactor = () => {
                 return newDate.y + '/' + newDate.m + '/' + newDate.d;
         }
 
+        const showTypeFactor = (type) => {
+                if(type == 0)
+                        return <span>فروش</span>
+                else if(type == 1)
+                        return <span>خرید</span>
+                else if(type == 2)
+                        return <span>بازگشت از فروش</span>
+                else if(type == 3)
+                        return <span>بازگشت از خرید</span>
+        }
+
         return (
                 <Authorize permission={"read-factor"}>
                         <StaffLayout>
@@ -78,7 +89,7 @@ const IndexFactor = () => {
                                                                         <div className="w-10">#</div>
                                                                         <div className="w-32">عنوان</div>
                                                                         <div className="w-32">شخص</div>
-                                                                        <div className="w-14">نوع</div>
+                                                                        <div className="w-32">نوع</div>
                                                                         <div className="w-28">دسته بندی</div>
                                                                         <div className="w-36">هزینه پرداخت شده</div>
                                                                         <div className="w-28">هزینه کل</div>
@@ -94,7 +105,7 @@ const IndexFactor = () => {
                                                                                         <div className="w-10">{f.id}</div>
                                                                                         <div className="w-32">{f.title}</div>
                                                                                         <div className="w-32">{f.person?.first_name + ' ' + f.person?.last_name}</div>
-                                                                                        <div className="w-14">{f.type ? 'خرید' : 'فروش'}</div>
+                                                                                        <div className="w-32">{showTypeFactor(f.type)}</div>
                                                                                         <div className="w-28">{f.category?.title}</div>
                                                                                         <div className="w-36">{Number(f?.paid_price).toLocaleString()}</div>
                                                                                         <div className="w-28">{Number(f?.total_price).toLocaleString()}</div>

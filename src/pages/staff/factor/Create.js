@@ -35,6 +35,7 @@ const CreateFactor = () => {
   const [type,setType] = useState(0)
   const [showProducts,setShowProducts] = useState(false)
   const [showStorage,setShowStorage] = useState(false)
+  const [typePayment, setTypePayment] = useState('credit')
   const Factor = new FactorService();
 
   useEffect(() => {
@@ -68,26 +69,9 @@ const CreateFactor = () => {
       });
   }, []);
 
-
   const submitForm = async () => {
-    setErrors({
-      title : '',
-      date : '',
-      due_date : '',
-      paid_price : '',
-      person_id : '',
-      category_id : '',
-    });
-    
-    setErrors(prev => ({...prev,title : Validate(title,["required","min:3"],'عنوان')}));
-    setErrors(prev => ({...prev,date : Validate(date,["required"],'تاریخ')}));
-    setErrors(prev => ({...prev,due_date : Validate(dueDate,["required"],'تاریخ سررسید')}));
-    setErrors(prev => ({...prev,paid_price : Validate(paidPrice,["required",'integer'],'هزینه پرداخت شده')}));
-    setErrors(prev => ({...prev,person_id : Validate(personId,["required"],'شخص')}));
-    setErrors(prev => ({...prev,category_id : Validate(categoryId,["required"],'دسته بندی')}));
-            
-    if(errors.title == "" && errors.date == "" && errors.due_date == "" && errors.paid_price == "" && errors.person_id == "" && errors.category_id == ""){
-      
+    setErrors({});
+  
       const productData = {
         title,
         date,
@@ -127,7 +111,7 @@ const CreateFactor = () => {
 
           }
         });
-      }
+      
   };
 
   const addProduct = () => {
@@ -151,8 +135,6 @@ const CreateFactor = () => {
   const removeProduct = (pId) => {
     setFactorProducts(prev => prev.filter(fp => fp.id !== pId))
   }
-
-
 
   const findProduct = (q) => {
         Factor.findProduct(q)
@@ -309,13 +291,29 @@ const CreateFactor = () => {
                 >
                   <option value="0" key="">فروش</option>
                   <option value="1" key="">خرید</option>
-                  
+                  <option value="2" key="">برگشت از فروش</option>
+                  <option value="3" key="">برگشت از خرید</option>
                 </select>
                 <div className="text-red-500 font-bold mt-2 text-sm">
                   {errors?.type}
                 </div>
               </div>
-            
+            <div className="w-full">
+                <div className="mb-1">
+                  <span className=" text-sm text-slate-600 font-bold">نوع پرداخت</span>
+                </div>
+                <select
+                  onChange={(e) => setTypePayment(e.target.value)}
+                  type="text"
+                  className={`${errors?.type ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                >
+                  <option value="0" key="">نسیه</option>
+                  <option value="1" key="">نقدی</option>
+                </select>
+                <div className="text-red-500 font-bold mt-2 text-sm">
+                  {errors?.type}
+                </div>
+              </div>
             </div>
           </div>
           <div className="bg-white w-full min-h-56 rounded shadow border">

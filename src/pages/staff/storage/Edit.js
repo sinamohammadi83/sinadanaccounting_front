@@ -32,7 +32,7 @@ const EditProduct = () => {
   useEffect(() => {
     const Product = new ProductService();
 
-        Product.show(productId)
+    Product.show(productId)
       .then((d) => {
         const product = d.data?.product;
         setName(product.name);
@@ -47,9 +47,6 @@ const EditProduct = () => {
         if(e.response?.status === 401)
           handleLogout()
       });
-
-  
-
     Product.getCategories()
       .then((d) => {
         setCategories(d.data.categories);
@@ -70,13 +67,6 @@ const EditProduct = () => {
   const submitForm = async () => {
     setErrors({});
     
-    setErrors(prev => ({...prev,name : Validate(name,["required","min:3"],'نام')}));
-    setErrors(prev => ({...prev,buy_price : Validate(buyPrice,["required","integer","min:1000"],'قیمت خرید')}));
-    setErrors(prev => ({...prev,sell_price : Validate(sellPrice,["required","integer","min:1000"],'قیمت فروش')}));
-    setErrors(prev => ({...prev,count : Validate(count,["required","integer","min:1"],'تعداد')}));
-    setErrors(prev => ({...prev,category_id : Validate(categoryId,["required"],'دسته بندی')}));      
-    
-    if(errors.name == "" && errors.buy_price == "" && errors.sell_price == "" && errors.count == "" && errors.category_id == ""){
       const productData = {
         name,
         buy_price: buyPrice,
@@ -115,7 +105,7 @@ const EditProduct = () => {
 
           }
         });
-      }
+      
   };
 
 

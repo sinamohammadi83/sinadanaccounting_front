@@ -26,8 +26,11 @@ import IndexDocument from "../pages/staff/document/Index";
 import EditDocument from "../pages/staff/document/Edit";
 import Restore from "../pages/staff/Restore";
 import Backup from "../pages/staff/Backup";
+import IndexPartyTransaction from "../pages/staff/partyTransaction/Index";
+import ShowPartyTransaction from "../pages/staff/partyTransaction/Show";
+import CreateLedger from "../pages/staff/ledger/Create";
 
-const StaffRouter = ({ setIsLogin }) => {
+const BranchRouter = ({ setIsLogin }) => {
   return (
     <PublicProvider setIsLogin={setIsLogin}>
       <Routes>
@@ -46,6 +49,7 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/role/:roleId" element={<EditRole />} />
         <Route path="/reports" element={<IndexReport />} />
         <Route path="/ledgers" element={<IndexLedger />} />
+        <Route path="/ledger/create" element={<CreateLedger />} />
         <Route path="/staff/create" element={<CreateStaff />} />
         <Route path="/staffs" element={<IndexStaff />} />
         <Route path="/staff/:staffId" element={<EditStaff />} />
@@ -57,6 +61,8 @@ const StaffRouter = ({ setIsLogin }) => {
         <Route path="/document/:documentId" element={<EditDocument />} />
         <Route path="/restore" element={<Restore/>} />
         <Route path="/backup" element={<Backup/>} />
+        <Route path="/party-transactions" element={<IndexPartyTransaction/>} />
+        <Route path="/party-transactions/:personId" element={<ShowPartyTransaction/>} />
 
 
       </Routes>
@@ -64,4 +70,4 @@ const StaffRouter = ({ setIsLogin }) => {
   );
 };
 
-export default StaffRouter;
+export default BranchRouter;

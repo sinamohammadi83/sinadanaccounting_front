@@ -57,6 +57,14 @@ class PersonService {
                         }
                 })
         }
+
+        async search(q){
+                return await axios.get(`${process.env.REACT_APP_IP_ADDRESS}/branch/persons/search?q=${q}`,{
+                        headers : {
+                                Authorization  : `Bearer ${localStorage.getItem("token")}`
+                        }
+                })
+        }
 }
 
 export default PersonService

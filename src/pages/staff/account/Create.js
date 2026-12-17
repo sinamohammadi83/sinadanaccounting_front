@@ -11,9 +11,9 @@ const CreateAccount = () => {
   const { setAlert, setIsLogin, handleLogout } = useContext(PublicContext);
 
   const [name, setName] = useState('');
-  const [code, setCode] = useState('');
-  const [type, setType] = useState('');
-    const [errors,setErrors] = useState({});
+  const [type, setType] = useState('asset');
+  const [code, setCode] = useState(0);
+  const [errors,setErrors] = useState({});
   const navigate = useNavigate()
 
   const Account = new AccountService();
@@ -25,7 +25,8 @@ const CreateAccount = () => {
     setErrors({});
     const accountData = {
         name,
-        type
+        type,
+        code
     };
 
     Account.create(accountData)
@@ -56,7 +57,7 @@ const CreateAccount = () => {
   };
 
   return (
-    <Authorize permission={"create-role"}>
+    <Authorize permission={"create-account"}>
       <StaffLayout>
         <div className=" p-10">
           <div className="text-lg border-b pb-5 mb-10 font-bold border-b-gray-500">ایجاد حساب</div>
@@ -82,12 +83,23 @@ const CreateAccount = () => {
                 >
                     <option value={'asset'}>دارایی</option>
                     <option value={'liability'}>بدهی</option>
-                    <option value={'equity'}>سرمایه</option>
                     <option value={'revenue'}>درآمد</option>
                     <option value={'expense'}>هزینه</option>
+                    <option value={'equity'}>سرمایه</option>
                 </select>
                 <div className="text-red-500 font-bold mt-2 text-sm">
                   {errors.type}
+                </div>
+              </div>
+              <div>
+                <div className="mb-2 text-sm text-slate-600 font-bold">کد</div>
+                <input
+                  onChange={(e) => setCode(e.target.value)}
+                  type="text"
+                  className={`${errors.code ? "border-2 border-red-500" : "border-gray-300 border"} text-sm rounded-lg w-full h-10 bg-white  focus:border-gray-600 outline-none px-4`}
+                />
+                <div className="text-red-500 font-bold mt-2 text-sm">
+                  {errors.code}
                 </div>
               </div>
             </div>

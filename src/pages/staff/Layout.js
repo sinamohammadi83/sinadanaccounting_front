@@ -95,40 +95,46 @@ const StaffLayout = ({children}) => {
                                                         <span>نقش ها</span>
                                                 </Link>
                                         </Can>
-                                        {/* <Can permission={'read-role'}> */}
+                                        <Can permission={'read-document'}>
                                                 <Link to={"/documents"} onClick={() => setActiveMenu('/documents')} className={activeMenu === '/documents' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/documents' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>سند</span>
                                                 </Link>
-                                        {/* </Can> */}
-                                        {/* <Can permission={'read-role'}> */}
+                                        </Can>
+                                        <Can permission={'read-ledger'}>
                                                 <Link to={"/ledgers"} onClick={() => setActiveMenu('/ledgers')} className={activeMenu === '/ledgers' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/ledgers' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>دریافت و پرداخت</span>
                                                 </Link>
-                                        {/* </Can> */}
-                                        {/* <Can permission={'read-role'}> */}
+                                        </Can>
+                                        <Can permission={'read-account'}>
                                                 <Link to={"/accounts"} onClick={() => setActiveMenu('/accounts')} className={activeMenu === '/accounts' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/accounts' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>حساب</span>
                                                 </Link>
-                                        {/* </Can> */}
+                                        </Can>
                                         <Can permission={'read-reports'}>
                                                 <Link to={"/reports"} onClick={() => setActiveMenu('/reports')} className={activeMenu === '/reports' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/reports' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>گزارشات</span>
                                                 </Link>
                                         </Can>
-                                        <Can permission={'read-reports'}>
+                                        <Can permission={'backup'}>
                                                 <Link to={"/backup"} onClick={() => setActiveMenu('/backup')} className={activeMenu === '/backup' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/backup' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>پشتیان گیری</span>
                                                 </Link>
                                         </Can>
-                                        <Can permission={'read-reports'}>
+                                        <Can permission={'restore'}>
                                                 <Link to={"/restore"} onClick={() => setActiveMenu('/restore')} className={activeMenu === '/restore' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
                                                         <div className={`${activeMenu === '/restore' ? "bg-white" : "bg-gray-400"} size-2`}></div>
                                                         <span>بازیابی</span>
+                                                </Link>
+                                        </Can>
+                                        <Can permission={'restore'}>
+                                                <Link to={"/party-transactions"} onClick={() => setActiveMenu('/person-activity')} className={activeMenu === '/person-activity' ? "bg-gray-400 text-white "  + menuClass : menuClass }>
+                                                        <div className={`${activeMenu === '/person-activity' ? "bg-white" : "bg-gray-400"} size-2`}></div>
+                                                        <span>گردش حساب شخص</span>
                                                 </Link>
                                         </Can>
                                 </div>
